@@ -1,0 +1,18 @@
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+title: HeritagePlay Documentation
+logo: /assets/logo.png
+
+# Top-level header pages (appear in top nav)
+header_pages:
+  - index.md
+  - ArchitectureOverview.md
+
+# Optional manual sidebar navigation (Just the Docs auto-generates from nav_order & parent frontmatter)
+nav:
+  - title: Home
+    url: /index.html
+  - title: Architecture Overview
+    url: /ArchitectureOverview.html
