@@ -8,6 +8,14 @@ has_children: true
 
 This document provides a high-level overview of the HeritagePlay system architecture, including backend structure, frontend deployment, hosting environment, database design, booking action architecture, and recent platform changes. It serves as a single source of truth for how the system is built and how all components interact.
 
+What each file does
+MemberNode.vue — the visual card rendered for each person on the canvas. Drives its own border colour, avatar ring, name style, and status chip entirely from props.data (the graph node data). It has no store access — it's a pure display component. Child state is now driven by status (draft/active) after the fix.
+MemberDetailPanel.vue — the slide-in right panel when you tap a node. Has store access and resolves the full ChildProfile from childProfileStore for rich child state display. Shows persona fields for active characters, connection links (spouse, parents, children), and all action buttons (Activate, Deactivate, Edit, Delete, Complete Profile etc).
+FamilyTreeCanvas.vue — the Vue Flow wrapper. Renders the canvas with nodes, edges, minimap, controls, background, and the legend. Handles node clicks by finding the member in the store and calling selectMember. Also contains minimapNodeColor which colours minimap dots.
+MemberPickerModal.vue — a search-and-select dialog used for linking relationships. Supports two modes: spouse (single select) and parent (max 2 select). Filters from all tree members, excludes the target member. Emits confirm with selected IDs back to FamilyTreeView.
+AddMemberModal.vue — the add/edit member form. Has a relationship picker that auto-fills role, side, and generation. Handles three modes: add member, add partner, and edit. Persona fields deliberately excluded here — they're collected in CharacterSetupModal at activation time.
+FamilyTreeView.vue — the page orchestrator. Owns all modal open/close state, fetches the tree on mount, handles the ?highlight query param for redirect UX, and wires all child component events to store actions.
+
 ---
 
 ![alt text](HeritagePlaySystemArchitecture.png)
